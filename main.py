@@ -1,10 +1,19 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes.doce_routes import router as doce_router
-from app.routes.pedido_routes import router as pedido_router
+from app.routes.erros import registrar_handlers
+from app.routes.quarto_routes import router as quarto_router
+from app.routes.reserva_routes import router as reserva_router
 
-app = FastAPI(title='Doceria API', version='1.0')
+
+app = FastAPI(
+    title='Pousada API',
+    version='1.0',
+    description=(
+        'CRUD de controle de uma pousada: quartos, hóspedes e reservas, '
+        'com cálculo polimórfico do valor da hospedagem.'
+    ),
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -13,5 +22,7 @@ app.add_middleware(
     allow_headers=['*'],
 )
 
-app.include_router(doce_router)
-app.include_router(pedido_router)
+registrar_handlers(app)
+
+app.include_router(quarto_router)
+app.include_router(reserva_router)

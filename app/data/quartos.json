@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "numero": 101,
+    "tipo": "standard"
+  },
+  {
+    "id": 2,
+    "numero": 102,
+    "tipo": "standard"
+  },
+  {
+    "id": 3,
+    "numero": 201,
+    "tipo": "luxo"
+  },
+  {
+    "id": 4,
+    "numero": 301,
+    "tipo": "suite"
+  }
+]
